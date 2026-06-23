@@ -1,0 +1,17 @@
+# Agent Rules Index
+
+Actionable guidelines for agents and developers. Keep narrative in `docs/` and use these rules for quick enforcement.
+
+## Canonical Home & Sync
+Every rule lives in `.agents/rules/<name>.mdc` (the only git-tracked copy).
+```bash
+pnpm rules:sync           # (Re)generate the symlink trees
+pnpm lint:rules:symlinks  # Verify trees are in sync (CI check)
+```
+
+## Always Apply
+- [read-agents-md.mdc](./read-agents-md.mdc) — Read AGENTS.md on entry
+- [doc-maintenance.mdc](./doc-maintenance.mdc) — Keep docs, READMEs, and rules up-to-date
+
+## Coding Style
+- [typescript-best-practices.mdc](./typescript-best-practices.mdc) — TypeScript conventions

@@ -1,0 +1,14 @@
+{
+  "name": "agent-friendly-project-template",
+  "version": "1.0.0",
+  "description": "Template to initialize an AI-agent-friendly developer ecosystem in any project.",
+  "type": "module",
+  "scripts": {
+    "rules:sync": "node scripts/sync-agent-rules.mjs",
+    "lint:rules:symlinks": "node scripts/sync-agent-rules.mjs --check",
+    "prepare": "node scripts/sync-agent-rules.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

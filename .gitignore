@@ -1,0 +1,28 @@
+# Dependency management
+node_modules
+dist
+dist-*
+coverage
+*.log
+.DS_Store
+.env
+.env.local
+.turbo
+*.tsbuildinfo
+
+# === AI Agent Infrastructure ===
+
+# Ignore everything under .agents EXCEPT canonical rules
+.agents/*
+!.agents/rules/
+
+# Presentation symlinks (automatically generated, never commit)
+.cursor/rules
+.claude/rules
+.claude/skills
+.agents/skills
+skills-lock.json
+
+# Local / temporary AI files
+.claude/settings.local.json
+CLAUDE.local.md
