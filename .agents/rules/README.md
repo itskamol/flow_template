@@ -12,6 +12,8 @@ pnpm lint:rules:symlinks  # Verify trees are in sync (CI check)
 ## Always Apply
 - [read-agents-md.mdc](./read-agents-md.mdc) — Read AGENTS.md on entry
 - [doc-maintenance.mdc](./doc-maintenance.mdc) — Keep docs, READMEs, and rules up-to-date
+- [karpathy-guidelines.mdc](./karpathy-guidelines.mdc) — Karpathy-inspired guidelines to reduce common LLM coding mistakes
+
 
 ## Coding Style
 - [typescript-best-practices.mdc](./typescript-best-practices.mdc) — TypeScript conventions
