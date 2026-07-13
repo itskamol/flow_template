@@ -1,0 +1,11 @@
+{
+  "$schema": "../rules-footprint.config.schema.json",
+  "thresholds": {
+    "alwaysApplyLines": 800,
+    "alwaysApplyBytes": 40000,
+    "agentsLines": 300,
+    "agentsBytes": 15000,
+    "totalRulesLines": 6000,
+    "totalRulesBytes": 250000
+  }
+}

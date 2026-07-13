@@ -6,9 +6,15 @@
   "scripts": {
     "rules:sync": "node scripts/sync-agent-rules.mjs",
     "lint:rules:symlinks": "node scripts/sync-agent-rules.mjs --check",
-    "prepare": "node scripts/sync-agent-rules.mjs"
+    "lint:skills": "node scripts/validate-skills.mjs",
+    "lint:rules": "node scripts/validate-rules.mjs",
+    "lint:rules:footprint": "node scripts/rules-footprint.mjs --check",
+    "rules:footprint": "node scripts/rules-footprint.mjs",
+    "test:scripts": "node --test scripts/sync-agent-rules.test.mjs scripts/validate-skills.test.mjs",
+    "prepare": "skills add ./skills-contrib --skill '*' --agent universal claude-code -y && node scripts/sync-agent-rules.mjs"
   },
   "devDependencies": {
+    "skills": "^1.5.12",
     "typescript": "^5.0.0"
   }
 }
