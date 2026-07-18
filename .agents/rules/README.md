@@ -13,6 +13,7 @@ pnpm lint:rules:symlinks  # Verify trees are in sync (CI check)
 - [read-agents-md.mdc](./read-agents-md.mdc) — Read AGENTS.md on entry
 - [doc-maintenance.mdc](./doc-maintenance.mdc) — Keep docs, READMEs, and rules up-to-date
 - [karpathy-guidelines.mdc](./karpathy-guidelines.mdc) — Karpathy-inspired guidelines to reduce common LLM coding mistakes
+- [skills-and-subagents.mdc](./skills-and-subagents.mdc) — When to use a skill vs. a sub-agent
 
 
 ## Coding Style

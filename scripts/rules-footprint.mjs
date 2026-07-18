@@ -14,9 +14,11 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const RULES_DIR = '.cursor/rules';
+const RULES_DIR = '.agents/rules';
 const AGENTS_FILE = 'AGENTS.md';
-const CONFIG_FILE = '.cursor/rules-footprint.config.json';
+const CONFIG_FILE = existsSync('.agents/rules-footprint.config.json')
+  ? '.agents/rules-footprint.config.json'
+  : '.cursor/rules-footprint.config.json';
 
 const DEFAULT_THRESHOLDS = {
   alwaysApplyLines: 500,
@@ -218,7 +220,7 @@ function printReport(stats) {
   console.log('═══════════════════════════════════════════════════════════════');
   console.log();
 
-  console.log('📁 Total .cursor/rules/**');
+  console.log(`📁 Total ${RULES_DIR}/**`);
   console.log(`   Files: ${files.length} rulecards + README`);
   console.log(`   Lines: ${totalLines.toLocaleString()}`);
   console.log(`   Bytes: ${formatBytes(totalBytes)}`);
@@ -293,7 +295,7 @@ function checkThresholds(stats, thresholds, checkMode) {
       console.log(`   - ${v}`);
     }
     console.log();
-    console.log('Adjust thresholds in .cursor/rules-footprint.config.json if intentional.');
+    console.log(`Adjust thresholds in ${CONFIG_FILE} if intentional.`);
     process.exit(1);
   } else {
     console.log('✅ All thresholds passed');

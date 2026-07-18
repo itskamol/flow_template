@@ -1,0 +1,34 @@
+---
+description: When to add a skill vs. spawn a sub-agent — be generous with skills (cheap, on-demand), frugal with sub-agents (costly, for separated review or parallelism). Use when creating skills/agents or designing automation.
+globs:
+alwaysApply: true
+---
+
+# Skills and sub-agents
+
+Two different tools with two different cost profiles. Multiplicity is not the goal — each skill or agent must earn its place by doing one job the others don't.
+
+## Skills — be generous
+
+A **skill** loads on demand: if its description doesn't match the task, it isn't in context and costs nothing. Fifty skills can exist while only one runs.
+
+- Add a skill when a **multi-step workflow repeats**. Keep each one narrow — one workflow, no overlap.
+- Don't split a skill just to split it; a three-step task stays one skill.
+- Two skills that describe the same task make the agent guess which to load — overlap is the failure mode, not count.
+- A skill nobody maintains is worse than none; prune stale ones.
+- Canonical home: `skills-contrib/<name>/SKILL.md`. Register it in `skills-contrib/README.md`.
+
+## Sub-agents — be frugal
+
+A **sub-agent** runs with its own context, model, and tools — so it burns extra tokens every time. Spawn one only for a job the main thread shouldn't do inline:
+
+- **Separated review** — the agent that wrote a change is a poor judge of it. A second agent (ideally a different model) checking the diff against the spec is the main reason to spawn one.
+- **Parallelism** — genuinely concurrent work, isolated so the branches don't collide.
+- Don't route ordinary single-threaded work through a sub-agent; it's slower and costs more for no separation benefit.
+
+## The test
+
+- New skill? *"Is this a repeating multi-step workflow?"* No → just prompt it.
+- New sub-agent? *"Do I need separated review or real parallelism?"* No → do it inline.
+
+Generous with skills (cheap, on-demand); frugal with sub-agents (costly, for separation). Let count grow from need, not from a wish to have more.
