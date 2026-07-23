@@ -31,7 +31,7 @@ You can clone this repository, push it to your own GitHub, or merge its files di
 
 ### Option A: Use as a GitHub Template (For new projects)
 1. Use this repository as a template on GitHub to create a new repo.
-2. Run `npm install` or `pnpm install` to set up the rules symlink synchronization automatically.
+2. Run `pnpm install` to set up the rules symlink synchronization automatically.
 3. Tailor `AGENTS.md` and the rules under `.agents/rules/` to fit your project.
 
 ### Option B: Merge into an Existing Project
@@ -42,13 +42,24 @@ cp -R .agents skills-contrib docs scripts AGENTS.md CLAUDE.md /path/to/your/proj
 ```
 Then, update your project's `.gitignore` and `package.json` to match the configuration templates provided in this repo.
 
-## Synchronizing Rules
+## Modules Overview
+
+<!-- BEGIN:modules (auto-generated — do not edit manually, run `pnpm run docs:sync`) -->
+| Module | Path | Description |
+| :--- | :--- | :--- |
+<!-- END:modules -->
+
+## Synchronizing Rules & Documentation
 Agent harnesses (like Cursor and Claude Code) expect rules at `.cursor/rules` and `.claude/rules`. To keep rules centralized in one place (`.agents/rules/`) without duplication:
 ```bash
 # Generate the IDE symlinks automatically
-pnpm rules:sync
+pnpm run rules:sync
 
-# Check if rules are in sync (runs on CI)
-pnpm lint:rules:symlinks
+# Sync feature module descriptions into README.md
+pnpm run docs:sync
+
+# Check if rules, docs, and OpenAPI specs are in sync (runs on CI & pre-push)
+pnpm run docs:check
+pnpm run lint
 ```
-These symlinks are gitignored to keep the repository history clean.
+These symlinks are gitignored to keep the repository history clean. Biome (`biome.json`) and Lefthook (`lefthook.yml`) enforce code style and pre-push verification gates automatically.

@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { assertReviewActionsV1, REVIEW_ACTIONS_VERSION } from './review-artifacts.mjs';
+import { REVIEW_ACTIONS_VERSION, assertReviewActionsV1 } from './review-artifacts.mjs';
 
 const EXIT_SUCCESS = 0;
 const EXIT_OPERATIONAL = 1;

@@ -3,17 +3,31 @@
   "version": "1.0.0",
   "description": "Template to initialize an AI-agent-friendly developer ecosystem in any project.",
   "type": "module",
+  "packageManager": "pnpm@10.33.3",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
   "scripts": {
-    "rules:sync": "node scripts/sync-agent-rules.mjs",
+    "docs:sync": "node scripts/sync-docs.mjs",
+    "docs:check": "node scripts/sync-docs.mjs --check",
+    "format": "biome format --write .",
+    "lint:code": "biome check .",
+    "lint:code:fix": "biome check --write .",
     "lint:rules:symlinks": "node scripts/sync-agent-rules.mjs --check",
     "lint:skills": "node scripts/validate-skills.mjs",
     "lint:rules": "node scripts/validate-rules.mjs",
     "lint:rules:footprint": "node scripts/rules-footprint.mjs --check",
+    "lint:paths": "bash scripts/lint-paths.sh",
+    "lint": "pnpm run lint:code && pnpm run lint:rules && pnpm run lint:skills && pnpm run lint:paths",
+    "rules:sync": "node scripts/sync-agent-rules.mjs",
     "rules:footprint": "node scripts/rules-footprint.mjs",
     "test:scripts": "node --test scripts/sync-agent-rules.test.mjs scripts/validate-skills.test.mjs",
-    "prepare": "skills add ./skills-contrib --skill '*' --agent universal claude-code -y && node scripts/sync-agent-rules.mjs"
+    "prepare": "test -d .git && (lefthook install || true) && (git config blame.ignoreRevsFile .git-blame-ignore-revs || true) && (skills add ./skills-contrib --skill '*' --agent universal claude-code -y || true) && (node scripts/sync-agent-rules.mjs || true) || true"
   },
   "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "lefthook": "^1.11.3",
     "skills": "^1.5.12",
     "typescript": "^5.0.0"
   }

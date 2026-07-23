@@ -11,7 +11,7 @@
  *   - bytes/lines for alwaysApply: true rulecards only
  *   - bytes/lines for AGENTS.md
  */
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const RULES_DIR = '.agents/rules';
@@ -36,7 +36,7 @@ function parseFrontmatter(content) {
   const lines = match[1].split(/\r?\n/);
   let inDescriptionBlock = false;
   let descriptionLines = [];
-  
+
   for (const line of lines) {
     if (inDescriptionBlock) {
       // If the line starts with spaces, it's part of the folded description
@@ -44,35 +44,39 @@ function parseFrontmatter(content) {
       if (indentMatch) {
         descriptionLines.push(indentMatch[2]);
         continue;
-      } else {
-        inDescriptionBlock = false;
-        data.description = descriptionLines.join(' ');
       }
+      inDescriptionBlock = false;
+      data.description = descriptionLines.join(' ');
     }
-    
+
     const partsMatch = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
     if (!partsMatch) continue;
-    
+
     const key = partsMatch[1];
-    let val = partsMatch[2].trim();
-    
+    const val = partsMatch[2].trim();
+
     if (key === 'description' && (val === '>' || val === '>-' || val === '|' || val === '|-')) {
       inDescriptionBlock = true;
       descriptionLines = [];
     } else {
-      if (val.includes(': ') && !((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'")))) {
-        throw new Error('YAML syntax error: unquoted colon followed by space is not allowed in single-line mapping values');
+      if (
+        val.includes(': ') &&
+        !((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'")))
+      ) {
+        throw new Error(
+          'YAML syntax error: unquoted colon followed by space is not allowed in single-line mapping values',
+        );
       }
       if (val === 'true') data[key] = true;
       else if (val === 'false') data[key] = false;
       else data[key] = val.replace(/^['"]|['"]$/g, '');
     }
   }
-  
+
   if (inDescriptionBlock) {
     data.description = descriptionLines.join(' ');
   }
-  
+
   return data;
 }
 

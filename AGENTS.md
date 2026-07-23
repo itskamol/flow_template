@@ -25,6 +25,9 @@ Welcome to the data/application layer. This file serves as the main entry point 
 - Always write tests before creating or modifying implementation.
 - Don't add comments if avoidable; prefer code that clearly expresses its intent.
 - Keep documentation and rules current when changing features.
+- Source of Truth Hierarchy: Code, Types, and Executable Tests are the ULTIMATE source of truth. Prose docs are derived hints. If prose docs conflict with code, trust code, update docs, and log `[DOCS DIVERGENCE] [YYYY-MM-DD] [Status: Fixed] <module>: <reason>` in walkthrough.md.
+- Executable Invariants & Discoverability: Encode framework edge cases, gotchas, and invariants as executable tests named `test/invariants/<module>.invariant.spec.ts`.
+- Un-bypassable CI Gates: Server-side CI workflows (e.g. `.github/workflows/ci.yml`) enforce `pnpm verify`, `pnpm docs:check` (docs sync), and linters. PRs failing any check are rejected automatically.
 
 ## Common Commands
 ```bash

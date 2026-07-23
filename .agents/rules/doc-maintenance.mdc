@@ -8,3 +8,6 @@ alwaysApply: true
 - Do not reference transient project tasks, milestone names, or ticket IDs in code comments or long-term design documents. Enforce stable names.
 - If you introduce a new design pattern, document it under `docs/architecture/patterns/`.
 - Ensure all rules index tables reflect added rulecards.
+- Single Source of Truth & Zero Redundancy: `src/<module>/README.md` (or package README) is the canonical 1-line summary. `docs/README.md` index tables are generated artifacts (`pnpm docs:sync`). Do not duplicate prose across multiple files.
+- Hierarchy of Truth: Code, types, and automated tests are the source of truth. Prose documentation represents derived hints. If code and docs diverge, trust code, update docs, and log `[DOCS DIVERGENCE] [YYYY-MM-DD] [Status: Fixed] <module>: <reason>` in walkthrough.md.
+- Discoverable Invariant Tests: Convert subtle gotchas and business invariants into `test/invariants/<module>.invariant.spec.ts`. If an invariant cannot be tested automatically, co-locate a note in `src/<module>/README.md` with `Date`, `Target File Path`, and `Context Scope`.

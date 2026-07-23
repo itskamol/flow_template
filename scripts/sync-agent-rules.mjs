@@ -19,8 +19,8 @@
 import {
   lstatSync,
   mkdirSync,
-  readdirSync,
   readFileSync,
+  readdirSync,
   readlinkSync,
   renameSync,
   symlinkSync,
@@ -135,8 +135,7 @@ export function syncAgentRules({ root = repoRoot, check = false } = {}) {
         const canonicalBody = readFileSync(canonicalPath, 'utf8');
         if (canonicalBody !== strayBody) {
           throw new Error(
-            `conflict: ${presentationDir}/${name} differs from canonical ${CANONICAL_DIR}/${name}; ` +
-              'reconcile them by hand before syncing.',
+            `conflict: ${presentationDir}/${name} differs from canonical ${CANONICAL_DIR}/${name}; reconcile them by hand before syncing.`,
           );
         }
       }

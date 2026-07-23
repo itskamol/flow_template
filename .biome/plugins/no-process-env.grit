@@ -1,0 +1,12 @@
+language js
+
+// Read env through ConfigService / environment schemas instead of raw process.env.
+// Bootstrap files (app.module.ts, main.ts), scripts/, and test/ are exempt.
+`process.env` as $usage where {
+  $filename <: not r".*(?:app\.module\.ts|main\.ts|/test/.*|/scripts/.*)",
+  register_diagnostic(
+    span = $usage,
+    message = "Do not read process.env directly — use a validated configuration service/schema instead",
+    severity = "error"
+  )
+}

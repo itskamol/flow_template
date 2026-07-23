@@ -1,0 +1,29 @@
+---
+description: Verification checklist and change-management protocol. Always apply after making modifications to ensure compilation, test coverage, and blast-radius analysis.
+alwaysApply: true
+---
+
+# Testing and Change Verification Protocol
+
+Follow this protocol strictly for every single change.
+
+## 1. Impact Assessment (Before Coding)
+Before modifying any symbol (class, method, DB field, or type):
+- Use CodeGraph (`codegraph_explore` or `codegraph explore`) or `grep` to find all usages and dependent modules.
+- Map out the "blast radius" to prevent breaking dependent modules.
+
+## 2. Compilation and Code Integrity (After Coding)
+Always ensure the codebase builds cleanly:
+- Run `pnpm build` (or `pnpm typecheck`) after making modifications.
+
+## 3. Automated Testing Pipeline
+Never mark a task as completed without running tests:
+- Locate the test suite matching the modified modules.
+- Run targeted tests for modified modules.
+- **New Features**: If you implement a new feature, write corresponding unit/E2E tests.
+- **Invariant & Gotcha Locking**: When discovering framework edge cases, Gotchas, or domain invariants, write a targeted regression test under `test/invariants/<module>.invariant.spec.ts` to mechanically lock the expected behavior.
+
+## 4. Walkthrough Documentation
+Document every verification:
+- Maintain or create `walkthrough.md` in the artifacts directory.
+- Include the exact test command used and paste the passing test log output to prove verification.
