@@ -1,0 +1,36 @@
+rules:
+  - id: prisma-unsafe-query-raw
+    languages: [typescript, javascript]
+    message: "Detected use of unsafe raw query ($queryRawUnsafe / $executeRawUnsafe). Use tagged template literals with parameter binding ($queryRaw`SELECT ... ${val}`) instead to prevent SQL injection."
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: $PRISMA.$METHOD(...)
+      - metavariable-regex:
+          metavariable: $METHOD
+          regex: ^(\$queryRawUnsafe|\$executeRawUnsafe)$
+
+  - id: prisma-unfiltered-delete-many
+    languages: [typescript]
+    message: "Detected .deleteMany() called without filter arguments. This will permanently delete all records in the table. Pass explicit filter conditions."
+    severity: WARNING
+    patterns:
+      - pattern: $DB.$MODEL.deleteMany()
+
+  - id: no-eval-execution
+    languages: [typescript, javascript]
+    message: "Use of eval() or Function() constructor creates critical code injection risks. Avoid dynamic execution of strings."
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: eval(...)
+          - pattern: new Function(...)
+
+  - id: hardcoded-secret-token
+    languages: [typescript, javascript]
+    message: "Potential hardcoded secret or token detected in source code. Load sensitive credentials from process.env via ConfigService."
+    severity: WARNING
+    patterns:
+      - pattern-either:
+          - pattern: const $VAR = "secret-$TEXT"
+          - pattern: const $VAR = "bearer $TEXT"

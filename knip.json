@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["src/main.ts", "src/index.ts", "scripts/*.{mjs,ts}"],
+  "project": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.{mjs,ts}"],
+  "ignore": ["src/generated/**"],
+  "ignoreDependencies": ["source-map-support", "tsconfig-paths", "@nestjs/schematics"],
+  "ignoreBinaries": ["semgrep"],
+  "ignoreExportsUsedInFile": true,
+  "exclude": ["enumMembers"]
+}

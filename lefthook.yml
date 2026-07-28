@@ -7,6 +7,10 @@ pre-commit:
       stage_fixed: true
 pre-push:
   commands:
+    knip:
+      run: pnpm run knip
+    semgrep:
+      run: pnpm run semgrep
     typecheck:
       run: pnpm run typecheck
     docs-check:

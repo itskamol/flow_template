@@ -1,5 +1,6 @@
 # Dependency management
 node_modules
+.venv/
 dist
 dist-*
 coverage

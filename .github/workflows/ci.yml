@@ -20,5 +20,16 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run typecheck || true
       - run: pnpm run lint
+      - run: pnpm run knip || true
       - run: pnpm run docs:check
       - run: pnpm run test:scripts
+
+  semgrep:
+    name: Security Scan (Semgrep)
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+      - run: semgrep scan --config auto --config .semgrep.yml --error
+

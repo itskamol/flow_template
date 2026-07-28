@@ -20,6 +20,11 @@
     "lint:rules:footprint": "node scripts/rules-footprint.mjs --check",
     "lint:paths": "bash scripts/lint-paths.sh",
     "lint": "pnpm run lint:code && pnpm run lint:rules && pnpm run lint:skills && pnpm run lint:paths",
+    "knip": "knip",
+    "knip:production": "knip --production",
+    "knip:fix": "knip --fix",
+    "semgrep": "bash scripts/semgrep.sh",
+    "semgrep:ci": "semgrep scan --config auto --config .semgrep.yml --error",
     "rules:sync": "node scripts/sync-agent-rules.mjs",
     "rules:footprint": "node scripts/rules-footprint.mjs",
     "test:scripts": "node --test scripts/sync-agent-rules.test.mjs scripts/validate-skills.test.mjs",
@@ -27,6 +32,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
+    "knip": "^6.29.0",
     "lefthook": "^1.11.3",
     "skills": "^1.5.12",
     "typescript": "^5.0.0"
